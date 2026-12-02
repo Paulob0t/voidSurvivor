@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://r6fhu8h8rhst"
+path="res://.godot/imported/AssaultRifle2_1.obj-285801b9ce358b7da9cc909680ec821a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/AssaultRifle2_1.obj-285801b9ce358b7da9cc909680ec821a.mesh"]
+
+source_file="res://assets/guns/Ultimate Gun Pack - July 2019/OBJ/AssaultRifle2_1.obj"
+dest_files=["res://.godot/imported/AssaultRifle2_1.obj-285801b9ce358b7da9cc909680ec821a.mesh", "res://.godot/imported/AssaultRifle2_1.obj-285801b9ce358b7da9cc909680ec821a.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

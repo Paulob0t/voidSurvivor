@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://jfdpt4tqtgt4"
+path="res://.godot/imported/Pistol_6.obj-6d1eeac32f5b35393428ea7c1946551f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Pistol_6.obj-6d1eeac32f5b35393428ea7c1946551f.mesh"]
+
+source_file="res://assets/guns/Ultimate Gun Pack - July 2019/OBJ/Pistol_6.obj"
+dest_files=["res://.godot/imported/Pistol_6.obj-6d1eeac32f5b35393428ea7c1946551f.mesh", "res://.godot/imported/Pistol_6.obj-6d1eeac32f5b35393428ea7c1946551f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

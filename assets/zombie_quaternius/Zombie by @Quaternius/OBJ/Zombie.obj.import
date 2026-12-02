@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cwc54r6u0b75o"
+path="res://.godot/imported/Zombie.obj-9ef1a016f15abf2b4e46ba4e44588c2f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Zombie.obj-9ef1a016f15abf2b4e46ba4e44588c2f.mesh"]
+
+source_file="res://assets/zombie_quaternius/Zombie by @Quaternius/OBJ/Zombie.obj"
+dest_files=["res://.godot/imported/Zombie.obj-9ef1a016f15abf2b4e46ba4e44588c2f.mesh", "res://.godot/imported/Zombie.obj-9ef1a016f15abf2b4e46ba4e44588c2f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
