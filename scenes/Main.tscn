@@ -1,0 +1,748 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_c01mt"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_nxtc6"]
+[ext_resource type="Script" path="res://scripts/Player.gd" id="3_jlsqs"]
+[ext_resource type="Script" path="res://scripts/WaveManager.gd" id="4_q8u5g"]
+[ext_resource type="Texture2D" path="res://assets/crosshairs/PNG/Outline/crosshair-001.png" id="5_lhr70"]
+[ext_resource type="FontFile" path="res://assets/fonts/Primary.ttf" id="6_wp0k4"]
+[ext_resource type="Texture2D" path="res://assets/textures/cartoon_tiles_color.png" id="7_pave_col"]
+[ext_resource type="Texture2D" path="res://assets/textures/paving/PavingStones070_1K-JPG_NormalGL.jpg" id="8_pave_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/paving/PavingStones070_1K-JPG_Roughness.jpg" id="9_pave_rgh"]
+[ext_resource type="PackedScene" path="res://scenes/PilarTorre.tscn" id="10_pilar_torre"]
+[ext_resource type="PackedScene" path="res://scenes/CajaMisteriosa.tscn" id="11_cofre_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/mundo_reactor.tscn" id="12_reactor_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/MapaZombies.tscn" id="13_mapazombies_tscn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bjd11"]
+sky_top_color = Color(0.02, 0.04, 0.09, 1)
+sky_horizon_color = Color(0.08, 0.12, 0.22, 1)
+ground_bottom_color = Color(0.01, 0.02, 0.04, 1)
+ground_horizon_color = Color(0.04, 0.06, 0.12, 1)
+sun_angle_max = 30.0
+
+[sub_resource type="Sky" id="Sky_qmy6f"]
+sky_material = SubResource("ProceduralSkyMaterial_bjd11")
+
+[sub_resource type="Environment" id="Environment_mwfav"]
+background_mode = 2
+sky = SubResource("Sky_qmy6f")
+ambient_light_source = 3
+ambient_light_color = Color(0.24, 0.27, 0.34, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 3
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_radius = 2.0
+ssao_intensity = 2.2
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.28
+fog_enabled = true
+fog_light_color = Color(0.02, 0.03, 0.07, 1)
+fog_density = 0.003
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3p2gp"]
+size = Vector3(200, 3, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvmbd"]
+albedo_color = Color(0.9, 0.9, 0.95, 1)
+albedo_texture = ExtResource("7_pave_col")
+roughness = 0.55
+uv1_scale = Vector3(25, 25, 25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ft6cd"]
+material = SubResource("StandardMaterial3D_cvmbd")
+size = Vector3(200, 3, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bb450"]
+albedo_color = Color(0.24, 0.25, 0.28, 1)
+metallic = 0.2
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="BoxMesh_nfivy"]
+material = SubResource("StandardMaterial3D_bb450")
+size = Vector3(201.0, 3.1, 201.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nqs0"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1iba3"]
+albedo_color = Color(0.15, 0.16, 0.18, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="BoxMesh_yxlcp"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebg2g"]
+albedo_color = Color(0.26, 0.28, 0.32, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ofn6"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xa025"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36rkl"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fs0b5"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ma7h6"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e2s0e"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gsxep"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0vrg"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dg70y"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pnhog"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2c4at"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g6wdg"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hq6as"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kxyth"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cobve"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cmqll"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cp6k"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8b871"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pdwbg"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5grtr"]
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vua0o"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(4.2, 8, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t70y2"]
+material = SubResource("StandardMaterial3D_ebg2g")
+size = Vector3(4.5, 0.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gny2"]
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s3wmy"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gdcyb"]
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oa6sj"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0f1tp"]
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0qimb"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_in2eo"]
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dyyw8"]
+material = SubResource("StandardMaterial3D_1iba3")
+size = Vector3(3.6, 12, 3.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjpm3"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.03, 0.04, 0.06, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.4, 0.5, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knagv"]
+bg_color = Color(0.06, 0.07, 0.1, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.3, 0.38, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_siyqs"]
+bg_color = Color(0.88, 0.22, 0.25, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pb578"]
+bg_color = Color(0.2, 0.65, 0.9, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vshs7"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.06, 0.09, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.5, 0.65, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MundoSurvivor" type="Node3D" unique_id=695280516]
+script = ExtResource("1_c01mt")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1443511008]
+environment = SubResource("Environment_mwfav")
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1980550744]
+transform = Transform3D(0.76604444, -0.49240384, 0.4131759, 0, 0.64278764, 0.76604444, -0.6427876, -0.58682406, 0.4924039, 0, 0, 0)
+light_color = Color(0.85, 0.88, 0.96, 1)
+light_energy = 1.2
+shadow_enabled = true
+shadow_bias = 0.03
+
+[node name="Piso" type="StaticBody3D" parent="." unique_id=762549373]
+
+[node name="ColisionPiso" type="CollisionShape3D" parent="Piso" unique_id=1428672487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+shape = SubResource("BoxShape3D_3p2gp")
+
+[node name="MallaPiso" type="MeshInstance3D" parent="Piso" unique_id=196777395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+mesh = SubResource("BoxMesh_ft6cd")
+
+[node name="BordePiso" type="MeshInstance3D" parent="Piso" unique_id=1788451459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+mesh = SubResource("BoxMesh_nfivy")
+
+[node name="Pilares" type="Node3D" parent="." unique_id=348969576]
+visible = false
+process_mode = 4
+
+[node name="Pilar1" type="StaticBody3D" parent="Pilares" unique_id=1739066189 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -45, 0, -38)
+
+[node name="Pilar2" type="StaticBody3D" parent="Pilares" unique_id=291304745 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -18, 0, -48)
+
+[node name="Pilar3" type="StaticBody3D" parent="Pilares" unique_id=1794262156 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 14, 0, -44)
+
+[node name="Pilar4" type="StaticBody3D" parent="Pilares" unique_id=303175914 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 42, 0, -40)
+
+[node name="Pilar5" type="StaticBody3D" parent="Pilares" unique_id=1861656037 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(-0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, -0.258819, 48, 0, -12)
+
+[node name="Pilar6" type="StaticBody3D" parent="Pilares" unique_id=2031328525 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 44, 0, 26)
+
+[node name="Pilar7" type="StaticBody3D" parent="Pilares" unique_id=1506953113 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 36, 0, 46)
+
+[node name="Pilar8" type="StaticBody3D" parent="Pilares" unique_id=76460016 instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.996195, 0, 0.0871557, 0, 1, 0, -0.0871557, 0, 0.996195, 6, 0, 47)
+
+[node name="Pilar9" type="StaticBody3D" parent="Pilares" instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -28, 0, 43)
+
+[node name="Pilar10" type="StaticBody3D" parent="Pilares" instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, -46, 0, 28)
+
+[node name="Pilar11" type="StaticBody3D" parent="Pilares" instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -48, 0, -8)
+
+[node name="Pilar12" type="StaticBody3D" parent="Pilares" instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -20, 0, -16)
+
+[node name="Pilar13" type="StaticBody3D" parent="Pilares" instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 24, 0, -14)
+
+[node name="Pilar14" type="StaticBody3D" parent="Pilares" instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -14, 0, 22)
+
+[node name="Pilar15" type="StaticBody3D" parent="Pilares" instance=ExtResource("10_pilar_torre")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 20, 0, 18)
+
+[node name="CajaMisteriosa" type="StaticBody3D" parent="." instance=ExtResource("11_cofre_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Jugador" type="CharacterBody3D" parent="." unique_id=1227536754 instance=ExtResource("2_nxtc6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("3_jlsqs")
+
+[node name="ControladorOleadas" type="Node" parent="." unique_id=470146432]
+script = ExtResource("4_q8u5g")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1699807183]
+
+[node name="DamageFlash" type="ColorRect" parent="HUD" unique_id=1085241959]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8, 0, 0, 0)
+
+[node name="MiraContenedor" type="CenterContainer" parent="HUD" unique_id=181557270]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Mira" type="TextureRect" parent="HUD/MiraContenedor" unique_id=331031958]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+texture = ExtResource("5_lhr70")
+stretch_mode = 3
+
+[node name="TarjetaSuperior" type="PanelContainer" parent="HUD" unique_id=369996251]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 115.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gjpm3")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TarjetaSuperior" unique_id=1595992019]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="@HBoxContainer@34" type="HBoxContainer" parent="HUD/TarjetaSuperior/VBox" unique_id=55797470]
+layout_mode = 2
+
+[node name="EtiquetaOleada" type="Label" parent="HUD/TarjetaSuperior/VBox/@HBoxContainer@34" unique_id=228191726]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.98, 0.82, 0.38, 1)
+text = "OLEADA 01"
+
+[node name="EtiquetaVidas" type="Label" parent="HUD/TarjetaSuperior/VBox/@HBoxContainer@34" unique_id=1666022198]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+text = "● ● ●"
+horizontal_alignment = 2
+
+[node name="@HBoxContainer@36" type="HBoxContainer" parent="HUD/TarjetaSuperior/VBox" unique_id=431396466]
+layout_mode = 2
+
+[node name="@Label@35" type="Label" parent="HUD/TarjetaSuperior/VBox/@HBoxContainer@36" unique_id=1262264524]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.7, 0.8, 1)
+text = "PUNTOS"
+
+[node name="EtiquetaPuntaje" type="Label" parent="HUD/TarjetaSuperior/VBox/@HBoxContainer@36" unique_id=1607733138]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
+text = "000000"
+horizontal_alignment = 2
+
+[node name="@HBoxContainer@38" type="HBoxContainer" parent="HUD/TarjetaSuperior/VBox" unique_id=2083381546]
+layout_mode = 2
+
+[node name="@Label@37" type="Label" parent="HUD/TarjetaSuperior/VBox/@HBoxContainer@38" unique_id=1402101117]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.7, 0.8, 1)
+text = "AMENAZAS"
+
+[node name="EtiquetaEnemigos" type="Label" parent="HUD/TarjetaSuperior/VBox/@HBoxContainer@38" unique_id=98681115]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.95, 0.42, 0.4, 1)
+text = "00"
+horizontal_alignment = 2
+
+[node name="PanelEstado" type="PanelContainer" parent="HUD" unique_id=1529144157]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -145.0
+offset_right = 360.0
+offset_bottom = -25.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gjpm3")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PanelEstado" unique_id=474489437]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="@HBoxContainer@40" type="HBoxContainer" parent="HUD/PanelEstado/VBox" unique_id=1698094007]
+layout_mode = 2
+
+[node name="@Label@39" type="Label" parent="HUD/PanelEstado/VBox/@HBoxContainer@40" unique_id=1807814825]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "ARMA [1-3]"
+
+[node name="EtiquetaArma" type="Label" parent="HUD/PanelEstado/VBox/@HBoxContainer@40" unique_id=1386035425]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+text = "PISTOLA BLASTER"
+horizontal_alignment = 2
+
+[node name="@HBoxContainer@42" type="HBoxContainer" parent="HUD/PanelEstado/VBox" unique_id=758634664]
+layout_mode = 2
+
+[node name="@Label@41" type="Label" parent="HUD/PanelEstado/VBox/@HBoxContainer@42" unique_id=671903550]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "VITALIDAD"
+
+[node name="ValorSalud" type="Label" parent="HUD/PanelEstado/VBox/@HBoxContainer@42" unique_id=837973145]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.95, 0.35, 0.38, 1)
+text = "100%"
+horizontal_alignment = 2
+
+[node name="BarraSalud" type="ProgressBar" parent="HUD/PanelEstado/VBox" unique_id=208819213]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_knagv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_siyqs")
+value = 100.0
+show_percentage = false
+
+[node name="@HBoxContainer@44" type="HBoxContainer" parent="HUD/PanelEstado/VBox" unique_id=2035214598]
+layout_mode = 2
+
+[node name="@Label@43" type="Label" parent="HUD/PanelEstado/VBox/@HBoxContainer@44" unique_id=2035027794]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "ROCKET JUMP [G]"
+
+[node name="ValorMagia" type="Label" parent="HUD/PanelEstado/VBox/@HBoxContainer@44" unique_id=1098844520]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+text = "LISTO"
+horizontal_alignment = 2
+
+[node name="BarraMagia" type="ProgressBar" parent="HUD/PanelEstado/VBox" unique_id=1597409631]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_knagv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pb578")
+max_value = 3.5
+value = 3.5
+show_percentage = false
+
+[node name="AnuncioOleada" type="Label" parent="HUD" unique_id=767065951]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -140.0
+offset_right = 350.0
+offset_bottom = -90.0
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+text = "SISTEMA ACTIVO — SOBREVIVE AL VACÍO"
+horizontal_alignment = 1
+
+[node name="MenuEleccionHabilidades" type="PanelContainer" parent="HUD" unique_id=1629476815]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -195.0
+offset_right = 380.0
+offset_bottom = 195.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gjpm3")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/MenuEleccionHabilidades" unique_id=405966113]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="@Label@45" type="Label" parent="HUD/MenuEleccionHabilidades/VBox" unique_id=1094835633]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.98, 0.85, 0.45, 1)
+text = "— SELECCIONA UNA MEJORA DE SUPERVIVENCIA —"
+horizontal_alignment = 1
+
+[node name="ContenedorOpciones" type="HBoxContainer" parent="HUD/MenuEleccionHabilidades/VBox" unique_id=212258181]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Opcion1" type="PanelContainer" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones" unique_id=540302238]
+custom_minimum_size = Vector2(230, 290)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vshs7")
+
+[node name="@VBoxContainer@46" type="VBoxContainer" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion1" unique_id=278381038]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="TextureRect" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion1/@VBoxContainer@46" unique_id=1393333361]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Titulo" type="Label" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion1/@VBoxContainer@46" unique_id=1443489664]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+text = "MEJORA 1"
+horizontal_alignment = 1
+
+[node name="Descripcion" type="Label" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion1/@VBoxContainer@46" unique_id=1460944160]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "Efecto de la mejora..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BotonElegir" type="Button" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion1/@VBoxContainer@46" unique_id=2136379511]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+text = "Elegir [ 1 ]"
+
+[node name="Opcion2" type="PanelContainer" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones" unique_id=480298865]
+custom_minimum_size = Vector2(230, 290)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vshs7")
+
+[node name="@VBoxContainer@47" type="VBoxContainer" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion2" unique_id=1554552564]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="TextureRect" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion2/@VBoxContainer@47" unique_id=1633570419]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Titulo" type="Label" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion2/@VBoxContainer@47" unique_id=39316167]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+text = "MEJORA 2"
+horizontal_alignment = 1
+
+[node name="Descripcion" type="Label" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion2/@VBoxContainer@47" unique_id=365707080]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "Efecto de la mejora..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BotonElegir" type="Button" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion2/@VBoxContainer@47" unique_id=1197626235]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+text = "Elegir [ 2 ]"
+
+[node name="Opcion3" type="PanelContainer" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones" unique_id=1158324811]
+custom_minimum_size = Vector2(230, 290)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vshs7")
+
+[node name="@VBoxContainer@48" type="VBoxContainer" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion3" unique_id=142653468]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="TextureRect" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion3/@VBoxContainer@48" unique_id=1624638555]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Titulo" type="Label" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion3/@VBoxContainer@48" unique_id=238069171]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+text = "MEJORA 3"
+horizontal_alignment = 1
+
+[node name="Descripcion" type="Label" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion3/@VBoxContainer@48" unique_id=866806234]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "Efecto de la mejora..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BotonElegir" type="Button" parent="HUD/MenuEleccionHabilidades/VBox/ContenedorOpciones/Opcion3/@VBoxContainer@48" unique_id=2000208675]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+text = "Elegir [ 3 ]"
+
+[node name="MenuPausa" type="PanelContainer" parent="HUD" unique_id=1971966767]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -130.0
+offset_right = 160.0
+offset_bottom = 130.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gjpm3")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/MenuPausa" unique_id=349011651]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="@Label@49" type="Label" parent="HUD/MenuPausa/VBox" unique_id=1500291008]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.92, 0.98, 1)
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="BotonReanudar" type="Button" parent="HUD/MenuPausa/VBox" unique_id=1947221241]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+text = "Continuar"
+
+[node name="BotonReiniciar" type="Button" parent="HUD/MenuPausa/VBox" unique_id=725975104]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+text = "Reiniciar Partida"
+
+[node name="BotonSalir" type="Button" parent="HUD/MenuPausa/VBox" unique_id=1040689362]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+text = "Salir del Juego"
+
+[node name="PanelFinPartida" type="PanelContainer" parent="HUD" unique_id=244268949]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -80.0
+offset_right = 200.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gjpm3")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PanelFinPartida" unique_id=74661117]
+layout_mode = 2
+
+[node name="EtiquetaGameOver" type="Label" parent="HUD/PanelFinPartida/VBox" unique_id=190610877]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.95, 0.3, 0.3, 1)
+text = "SEÑAL PERDIDA"
+horizontal_alignment = 1
+
+[node name="EtiquetaPuntajeFinal" type="Label" parent="HUD/PanelFinPartida/VBox" unique_id=478414862]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_wp0k4")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.85, 0.88, 0.94, 1)
+text = "PUNTAJE FINAL: 000000
+[ R ] REINICIAR"
+horizontal_alignment = 1
+
+[node name="MundoReactor" parent="." instance=ExtResource("12_reactor_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -36)
+
+[node name="MapaZombies" parent="." instance=ExtResource("13_mapazombies_tscn")]

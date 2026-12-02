@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/MysteryBox.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://assets/textures/mystery_box_lid.png" id="2_tex_lid"]
+[ext_resource type="PackedScene" path="res://assets/guns/Ultimate Gun Pack - July 2019/FBX/AssaultRifle_1.fbx" id="3_rif"]
+[ext_resource type="PackedScene" path="res://assets/guns/Ultimate Gun Pack - July 2019/FBX/Shotgun_1.fbx" id="4_sht"]
+[ext_resource type="PackedScene" path="res://assets/water_gun/water_gun.glb" id="5_bls"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_box"]
+size = Vector3(2.5, 0.9, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_trigger"]
+size = Vector3(4.0, 2.0, 3.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_CrateWood"]
+albedo_color = Color(0.48, 0.35, 0.22, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_LidQuestion"]
+albedo_texture = ExtResource("2_tex_lid")
+roughness = 0.75
+emission_enabled = true
+emission_texture = ExtResource("2_tex_lid")
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_IronHinge"]
+albedo_color = Color(0.2, 0.22, 0.25, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="Mesh_Base"]
+material = SubResource("Mat_CrateWood")
+size = Vector3(2.4, 0.55, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_Corner"]
+material = SubResource("Mat_IronHinge")
+size = Vector3(0.12, 0.65, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_Lid"]
+material = SubResource("Mat_LidQuestion")
+size = Vector3(2.44, 0.18, 0.84)
+
+[sub_resource type="BoxMesh" id="Mesh_Hinge"]
+material = SubResource("Mat_IronHinge")
+size = Vector3(0.22, 0.05, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_Latch"]
+material = SubResource("Mat_IronHinge")
+size = Vector3(0.16, 0.28, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Teddy"]
+albedo_color = Color(0.45, 0.28, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_TeddyHead"]
+material = SubResource("Mat_Teddy")
+radius = 0.22
+height = 0.44
+
+[sub_resource type="Animation" id="Animation_abrir"]
+resource_name = "abrir"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PivoteTapa:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.3, 0, 0), Vector3(-2.1, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LuzInterior:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.2, 4.0, 7.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PivoteFlotante:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [Vector3(0, 0.3, 0), Vector3(0, 0.7, 0), Vector3(0, 1.15, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cerrar"]
+resource_name = "cerrar"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PivoteTapa:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-2.1, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LuzInterior:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [7.0, 0.2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PivoteFlotante:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.15, 0), Vector3(0, 0.3, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_box"]
+_data = {
+"abrir": SubResource("Animation_abrir"),
+"cerrar": SubResource("Animation_cerrar")
+}
+
+[node name="CajaMisteriosa" type="StaticBody3D"]
+script = ExtResource("1_scr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_box")
+
+[node name="AreaDeteccion" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaDeteccion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_trigger")
+
+[node name="Cuerpo" type="Node3D" parent="."]
+
+[node name="BaseMadera" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("Mesh_Base")
+
+[node name="Esquina1" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.32, -0.4)
+mesh = SubResource("Mesh_Corner")
+
+[node name="Esquina2" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.32, -0.4)
+mesh = SubResource("Mesh_Corner")
+
+[node name="Esquina3" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.32, 0.4)
+mesh = SubResource("Mesh_Corner")
+
+[node name="Esquina4" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.32, 0.4)
+mesh = SubResource("Mesh_Corner")
+
+[node name="PivoteTapa" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.42)
+
+[node name="Tapa" type="MeshInstance3D" parent="PivoteTapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0.42)
+mesh = SubResource("Mesh_Lid")
+
+[node name="BisagraIzq" type="MeshInstance3D" parent="PivoteTapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.19, 0.3)
+mesh = SubResource("Mesh_Hinge")
+
+[node name="BisagraDer" type="MeshInstance3D" parent="PivoteTapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.19, 0.3)
+mesh = SubResource("Mesh_Hinge")
+
+[node name="Cerrojo" type="MeshInstance3D" parent="PivoteTapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.85)
+mesh = SubResource("Mesh_Latch")
+
+[node name="PivoteFlotante" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="ArmaRifle" type="Node3D" parent="PivoteFlotante" instance=ExtResource("3_rif")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0, 0, 0)
+visible = false
+
+[node name="ArmaEscopeta" type="Node3D" parent="PivoteFlotante" instance=ExtResource("4_sht")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0, 0, 0)
+visible = false
+
+[node name="ArmaBlaster" type="Node3D" parent="PivoteFlotante" instance=ExtResource("5_bls")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+visible = false
+
+[node name="OsoMaldito" type="MeshInstance3D" parent="PivoteFlotante"]
+mesh = SubResource("Mesh_TeddyHead")
+visible = false
+
+[node name="LuzInterior" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+light_color = Color(1.0, 0.8, 0.2, 1)
+light_energy = 0.1
+omni_range = 8.0
+
+[node name="TextoInteraccion" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+billboard = 1
+text = "Presiona [E] para Abrir Caja Misteriosa [Coste: 950]"
+font_size = 28
+outline_size = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_box")
+}
+
+[connection signal="body_entered" from="AreaDeteccion" to="." method="_on_area_deteccion_body_entered"]
+[connection signal="body_exited" from="AreaDeteccion" to="." method="_on_area_deteccion_body_exited"]

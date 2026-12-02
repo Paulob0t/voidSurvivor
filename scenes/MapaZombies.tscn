@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyju7j787dbuq"]
+
+[ext_resource type="Script" path="res://scripts/MapaZombies.gd" id="1_mapscript"]
+
+[node name="MapaZombies" type="Node3D"]
+script = ExtResource("1_mapscript")
