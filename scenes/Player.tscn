@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/characters/Model/characterMedium.fbx" id="1_mdl7e"]
+[ext_resource type="PackedScene" path="res://assets/water_gun/water_gun.glb" id="2_qu4a1"]
+[ext_resource type="PackedScene" path="res://assets/guns/Ultimate Gun Pack - July 2019/FBX/AssaultRifle_1.fbx" id="3_70d11"]
+[ext_resource type="PackedScene" path="res://assets/guns/Ultimate Gun Pack - July 2019/FBX/Shotgun_1.fbx" id="4_cw2d6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_khinc"]
+radius = 0.45
+height = 1.8
+
+[node name="Jugador" type="CharacterBody3D" unique_id=1227536754]
+script = ExtResource("1_script")
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=1720899124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_khinc")
+
+[node name="CuerpoSuperviviente" type="Node3D" parent="." unique_id=507746816 instance=ExtResource("1_mdl7e")]
+
+[node name="PivoteCamara" type="Node3D" parent="." unique_id=1711169274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="Camara3D" type="Camera3D" parent="PivoteCamara" unique_id=303239120]
+current = true
+
+[node name="ContenedorArma" type="Node3D" parent="PivoteCamara" unique_id=1671516086]
+
+[node name="Arma0_Pistola" type="Node3D" parent="PivoteCamara/ContenedorArma" unique_id=606818104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.22, -0.45)
+
+[node name="Modelo" type="Node3D" parent="PivoteCamara/ContenedorArma/Arma0_Pistola" unique_id=757457167 instance=ExtResource("2_qu4a1")]
+transform = Transform3D(-2.8412401e-08, 0, 0.65, 0, 0.65, 0, -0.65, 0, -2.8412401e-08, 0, 0, 0)
+
+[node name="PuntoDisparo" type="Marker3D" parent="PivoteCamara/ContenedorArma/Arma0_Pistola" unique_id=29712517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.35)
+
+[node name="DestelloDisparo" type="OmniLight3D" parent="PivoteCamara/ContenedorArma/Arma0_Pistola/PuntoDisparo" unique_id=496162848]
+visible = false
+light_color = Color(0.2, 0.8, 1, 1)
+light_energy = 3.5
+omni_range = 6.0
+
+[node name="Arma1_Rifle" type="Node3D" parent="PivoteCamara/ContenedorArma" unique_id=1816824766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.22, -0.45)
+visible = false
+
+[node name="Modelo" type="Node3D" parent="PivoteCamara/ContenedorArma/Arma1_Rifle" unique_id=244996922 instance=ExtResource("3_70d11")]
+transform = Transform3D(0, 0, 0.25, 0, 0.25, 0, -0.25, 0, 0, 0, -0.05, 0)
+
+[node name="PuntoDisparo" type="Marker3D" parent="PivoteCamara/ContenedorArma/Arma1_Rifle" unique_id=2101531949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.6)
+
+[node name="DestelloDisparo" type="OmniLight3D" parent="PivoteCamara/ContenedorArma/Arma1_Rifle/PuntoDisparo" unique_id=1942864461]
+visible = false
+light_color = Color(1, 0.7, 0.2, 1)
+light_energy = 4.0
+omni_range = 7.0
+
+[node name="Arma2_Escopeta" type="Node3D" parent="PivoteCamara/ContenedorArma" unique_id=329542628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.22, -0.45)
+visible = false
+
+[node name="Modelo" type="Node3D" parent="PivoteCamara/ContenedorArma/Arma2_Escopeta" unique_id=1908476847 instance=ExtResource("4_cw2d6")]
+transform = Transform3D(0, 0, 0.25, 0, 0.25, 0, -0.25, 0, 0, 0, -0.05, 0)
+
+[node name="PuntoDisparo" type="Marker3D" parent="PivoteCamara/ContenedorArma/Arma2_Escopeta" unique_id=378022243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.65)
+
+[node name="DestelloDisparo" type="OmniLight3D" parent="PivoteCamara/ContenedorArma/Arma2_Escopeta/PuntoDisparo" unique_id=479324088]
+visible = false
+light_color = Color(1, 0.5, 0.1, 1)
+light_energy = 5.0
+omni_range = 8.0
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="." unique_id=401631785]
