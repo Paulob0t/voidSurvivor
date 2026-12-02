@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_k0t84"]
+[ext_resource type="PackedScene" path="res://assets/zombie_quaternius/Zombie by @Quaternius/FBX/Zombie.fbx" id="2_kepqi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3roxp"]
+radius = 0.35
+height = 1.5
+
+[node name="ZombieRunner" type="CharacterBody3D" unique_id=1479922865]
+script = ExtResource("1_k0t84")
+speed = 8.8
+max_health = 45.0
+damage = 15.0
+score_value = 150
+enemy_type = "runner"
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=877445065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_3roxp")
+
+[node name="ModeloZombie" type="Node3D" parent="." unique_id=357854279 instance=ExtResource("2_kepqi")]
+transform = Transform3D(-0.18, 0, -1.57361e-08, 0, 0.18, 0, 1.57361e-08, 0, -0.18, 0, 0, 0)

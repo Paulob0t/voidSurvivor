@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_55jtl"]
+[ext_resource type="PackedScene" path="res://assets/zombie_quaternius/Zombie by @Quaternius/FBX/Zombie.fbx" id="2_mpr68"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_frost"]
+radius = 0.48
+height = 1.95
+
+[node name="ZombieGlaciar" type="CharacterBody3D" unique_id=387609800]
+script = ExtResource("1_55jtl")
+speed = 4.4
+max_health = 130.0
+damage = 32.0
+score_value = 180
+enemy_type = "frost"
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("CapsuleShape3D_frost")
+
+[node name="ModeloZombie" type="Node3D" parent="." instance=ExtResource("2_mpr68")]
+transform = Transform3D(-0.235, 0, -2.05443e-08, 0, 0.235, 0, 2.05443e-08, 0, -0.235, 0, 0, 0)

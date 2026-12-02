@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_yh3yt"]
+[ext_resource type="PackedScene" path="res://assets/minecraft/MinecraftSpider.glb" id="2_el08j"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ggbwe"]
+radius = 0.45
+height = 0.9
+
+[node name="Spider" type="CharacterBody3D" unique_id=314795347]
+script = ExtResource("1_yh3yt")
+speed = 7.6
+max_health = 50.0
+damage = 18.0
+score_value = 160
+enemy_type = "spider"
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=489838084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CapsuleShape3D_ggbwe")
+
+[node name="ModeloZombie" type="Node3D" parent="." unique_id=745110448 instance=ExtResource("2_el08j")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)

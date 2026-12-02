@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_m71pe"]
+[ext_resource type="PackedScene" path="res://assets/minecraft/MinecraftSkeleton.glb" id="2_7e4i0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ird0s"]
+radius = 0.4
+height = 1.8
+
+[node name="Skeleton" type="CharacterBody3D" unique_id=1114250146]
+script = ExtResource("1_m71pe")
+speed = 5.6
+max_health = 55.0
+damage = 20.0
+score_value = 140
+enemy_type = "skeleton"
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=1485467749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_ird0s")
+
+[node name="ModeloZombie" type="Node3D" parent="." unique_id=1902011696 instance=ExtResource("2_7e4i0")]
+transform = Transform3D(-7.86805e-09, 0, 0.18, 0, 0.18, 0, -0.18, 0, -7.86805e-09, 0, 0, 0)
