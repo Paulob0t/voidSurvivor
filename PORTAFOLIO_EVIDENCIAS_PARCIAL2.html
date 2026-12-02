@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portafolio de Evidencias - Parcial 2</title>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #fff;
+}
+h1, h2, h3, h4 { color: #0d1b2a; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+h1 { font-size: 26px; text-align: center; border: none; margin-bottom: 4px; }
+h2 { font-size: 20px; margin-top: 32px; border-bottom: 2px solid #2a6f97; }
+h3 { font-size: 16px; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+th { background: #f1f5f9; font-weight: bold; }
+tr:nth-child(even) { background: #f8fafc; }
+code { background: #f1f3f5; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: monospace; }
+pre { background: #1e1e24; color: #f8f9fa; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+hr { border: none; border-top: 1px solid #ccc; margin: 24px 0; }
+ul { padding-left: 24px; }
+li { margin-bottom: 4px; }
+p { margin: 10px 0; }
+@media print {
+    body { max-width: 100%; margin: 10mm; font-size: 12pt; }
+    h1 { font-size: 18pt; }
+    h2 { font-size: 14pt; }
+    table { font-size: 10pt; }
+}
+</style>
+</head>
+<body>
+<h1>PORTAFOLIO DE EVIDENCIAS - PROYECTO PARCIAL 2</h1>
+<h2>DESARROLLO DE VIDEOJUEGOS Y ENTORNOS INTERACTIVOS</h2>
+<hr/>
+<h3>PORTADA</h3>
+<ul>
+<li><strong>Título del Proyecto:</strong> <em>Void Survivor: The Monolith Trials</em> (Sobreviviente del Vacío)</li>
+<li><strong>Tipo de Proyecto:</strong> Videojuego 3D en Primera Persona (FPS Arena Survival / Roguelite) - Versión Beta</li>
+<li><strong>Motor de Desarrollo:</strong> Godot Engine 4.7.1</li>
+<li><strong>Fecha de Entrega:</strong> 3 de Noviembre de 2026</li>
+<li><strong>Materia:</strong> Creación y Diseño de Videojuegos</li>
+<li><strong>Periodo Académico:</strong> Parcial 2</li>
+</ul>
+<hr/>
+<h2>1. INTRODUCCIÓN</h2>
+<p>La industria contemporánea de los videojuegos ha demostrado que las mecánicas pulidas y el bucle de juego (<em>game loop</em>) sólido son capaces de generar experiencias intensas e inmersivas sin necesidad de presupuestos astronómicos. Inspirado en clásicos del subgénero <em>arena shooter</em> como <em>Quake</em> y títulos modernos de supervivencia como <em>Devil Daggers</em>, <em>Vampire Survivors</em> y <em>Ultrakill</em>, el presente proyecto aborda la creación de <strong>Void Survivor: The Monolith Trials</strong>.</p>
+<p>El proyecto consiste en un videojuego de acción y supervivencia en primera persona ambientado en una mega-estructura monolítica cuadrada de $84 \times 84\text{ m}$ suspendida sobre un abismo cósmico. El jugador asume el rol del último superviviente de una expedición interdimensional, enfrentándose a hordas crecientes de aberraciones biológicas no-muertas. Para sobrevivir, cuenta con un arsenal progresivo de tres armas (Pistola Blaster, Fusil de Asalto automático y Escopeta de dispersión), una habilidad mística de propulsión vertical (<em>Rocket Jump</em>) y una habilidad radial de expulsión (<em>Onda de Choque</em>). Al superar cada oleada, el juego entra en pausa táctica para presentar un selector de cartas de mejoras aleatorias (<em>Roguelite Survivor Perks</em>), permitiendo al jugador personalizar sus atributos y potenciar su estilo de combate.</p>
+<p>Este portafolio recopila de manera integral la ingeniería de software, el diseño narrativo y lúdico, el guion, el storyboard, el plan de trabajo, las pruebas de aseguramiento de calidad (QA) y el manual de usuario que respaldan la versión beta funcional implementada en Godot Engine 4.</p>
+<hr/>
+<h2>2. DOCUMENTO TÉCNICO</h2>
+<h3>2.1 Requerimientos de Hardware</h3>
+<h4>Requerimientos Mínimos del Sistema (Cliente / Jugador)</h4>
+<ul>
+<li><strong>Procesador (CPU):</strong> Intel Core i3 de 6ta generación / AMD Ryzen 3 1200 (Dual Core @ 2.5 GHz o superior).</li>
+<li><strong>Memoria RAM:</strong> 4 GB DDR4.</li>
+<li><strong>Tarjeta Gráfica (GPU):</strong> Gráficos integrados Intel HD Graphics 620 o GPU dedicada compatible con Vulkan 1.2 / OpenGL ES 3.0 (ej. NVIDIA GeForce GT 1030 / AMD Radeon RX 550).</li>
+<li><strong>Almacenamiento:</strong> 350 MB de espacio disponible en disco (SSD recomendado).</li>
+<li><strong>Dispositivos de Entrada:</strong> Teclado estándar y ratón óptico con dos botones y rueda de desplazamiento.</li>
+<li><strong>Sistema Operativo:</strong> GNU/Linux (Kernel 5.15+), Microsoft Windows 10/11 (64 bits), o macOS 11+.</li>
+</ul>
+<h4>Requerimientos Recomendados (Estación de Desarrollo y Edición)</h4>
+<ul>
+<li><strong>Procesador (CPU):</strong> Intel Core i7 / AMD Ryzen 7 (6 núcleos / 12 hilos @ 3.6 GHz o superior).</li>
+<li><strong>Memoria RAM:</strong> 16 GB DDR4/DDR5.</li>
+<li><strong>Tarjeta Gráfica (GPU):</strong> NVIDIA GeForce GTX 1660 Super / RTX 3060 / RTX 4050 Laptop o superior con 6 GB VRAM dedicada.</li>
+<li><strong>Almacenamiento:</strong> Unidad de estado sólido NVMe M.2 con al menos 2 GB libres para compilación y caché.</li>
+<li><strong>Pantalla:</strong> Monitor Full HD (1920x1080) a 60 Hz o superior.</li>
+</ul>
+<h3>2.2 Herramientas de Software y Pipeline Tecnológico</h3>
+<ul>
+<li><strong>Motor de Videojuegos:</strong> <strong>Godot Engine 4.7.1 (Standard 64-bit)</strong>. Elegido por su ligereza, arquitectura basada en nodos, pipeline de renderizado <em>Forward Plus</em> para iluminación 3D en tiempo real y soporte nativo del lenguaje <strong>GDScript</strong>.</li>
+<li><strong>Modelado y Animación 3D:</strong> Integración del modelo animado esqueletal profesional <em>Zombie by Quaternius</em> con ciclo de locomoción (<code>Zombie|ZombieRun</code>) y ataque (<code>Zombie|ZombieBite</code>). Se calibraron jerarquías con factores de escala volumétrica para diferenciar los tres arquetipos de enemigos (Estándar, Corredor ágil y Bruto acorazado gigante).</li>
+<li><strong>Arsenal de Armamento:</strong> Modelos tridimensionales con texturas PBR extraídos del paquete <em>Ultimate Gun Pack</em> (Fusil de Asalto y Escopeta Táctica) y el modelo <em>Water Gun</em> de Daichi (Pistola Blaster). Todas las orientaciones de disparo fueron corregidas en los ejes locales hacia el frente espacial ($-Z$).</li>
+<li><strong>Interfaz de Usuario (HUD de Alta Gama):</strong> Diseño flotante minimalista de vidrio esmerilado translúcido con tipografía vectorial moderna <em>AdwaitaSans</em>, retícula quirúrgica ultra-fina (<em>crosshair-001</em> de Kenney) y tarjetas modales interactivas con renderizados 3D para el árbol de mejoras.</li>
+<li><strong>Iluminación Ambiental por Sectores:</strong> Configuración de luz de luna fría con oclusión ambiental en espacio de pantalla (SSAO), niebla etérea volumétrica y 8 faroles perimetrales con iluminación diferenciada por cuadrantes cromáticos (Norte gélido <code>#8cbfff</code>, Este amatista <code>#d88cff</code>, Sur ámbar <code>#ffae59</code>, Oeste jade <code>#66e5b2</code>).</li>
+<li><strong>Estabilización de Cámara Cinética:</strong> Bloqueo total de inclinaciones de cámara (<code>rotation.z = 0.0</code>) para prevenir mareos y preservar la visión horizontal del mapa en todo momento.</li>
+<li><strong>Pipeline de Audio:</strong> Sistema procedural dinámico (<code>AudioStreamWAV</code> con síntesis de envolvente en GDScript), permitiendo ejecutar sonidos retro/arcade de disparos, impactos y propulsión sin latencia ni dependencia de ficheros externos pesados.</li>
+</ul>
+<hr/>
+<h2>3. DOCUMENTO DE DISEÑO DEL VIDEOJUEGO (GDD)</h2>
+<h3>3.1 Género</h3>
+<p><em>Action FPS Survival / Arena Shooter / Roguelite 3D</em>.</p>
+<h3>3.2 Público Objetivo</h3>
+<p>Jugadores de 14 años en adelante aficionados a los títulos de disparos en primera persona, juegos de supervivencia por oleadas y mecánicas <em>roguelite</em> de toma de decisiones rápidas.</p>
+<h3>3.3 Historia y Premisa Narrativa</h3>
+<p>En las profundidades inexploradas del Sector Neutrón 9, la nave de exploración científica <em>Aethelgard</em> colisionó contra una brecha dimensional. El único superviviente despierta sobre <em>El Monolito de Basalto</em>, una plataforma monumental suspendida en el vacío interdimensional. Monstruos infectados por la antimateria del abismo intentan devorar los últimos restos de energía vital del sobreviviente. Resistir las oleadas consecutivas es la única vía para que los sensores de rescate triangulen su posición y activen el portal de evacuación.</p>
+<h3>3.4 Personajes</h3>
+<p>1. <strong>El Superviviente (Jugador):</strong> Científico-explorador militar equipado con traje hermético de supervivencia reforzado y guantes de aislamiento cinético.</p>
+<p>2. <strong>Zombie Hostil (Estándar):</strong> Aberración biomecánica de 1.80m de altura, velocidad balanceada (5.2 m/s), 60 HP y daño de 22 puntos.</p>
+<p>3. <strong>Zombie Runner (Corredor Ágil):</strong> Mutación ligera de 1.50m con tinte verde jade, hipervelocidad (8.8 m/s), 45 HP y ataques de hostigamiento rápido.</p>
+<p>4. <strong>Zombie Brute (Tanque Acorazado):</strong> Gigante de 2.50m con coraza carmesí, 240 HP, alta resistencia al retroceso y puñetazos demoledores de 40 puntos de daño.</p>
+<h3>3.5 Niveles y Entorno de Batalla</h3>
+<ul>
+<li><strong>Arena Monolítica Cuadrada ($84 \times 84\text{ m}$):</strong> Pavimento de piedra de basalto oscuro con moldura perimetral plateada que colinda directamente con el abismo (caída letal).</li>
+<li><strong>Estructuras Monolíticas:</strong> 8 pilares perimetrales de 8 metros de altura con faroles de luz ambiental cálida y un monumento central de 4 obeliscos de 12 metros que sirven de cobertura contra las hordas.</li>
+</ul>
+<h3>3.6 Armas y Estadísticas</h3>
+<table><thead><tr>
+<th>Arma</th>
+<th>Modelo 3D</th>
+<th>Cadencia (Cooldown)</th>
+<th>Daño Base</th>
+<th>Características Especiales</th>
+</tr></thead><tbody>
+<tr>
+<td>**Pistola Blaster**</td>
+<td>*Water Gun daichi*</td>
+<td>0.18 s</td>
+<td>35.0 DMG</td>
+<td>Disparo semiautomático de iones con alta precisión a distancia.</td>
+</tr>
+<tr>
+<td>**Fusil de Asalto**</td>
+<td>*AssaultRifle_1 FBX*</td>
+<td>0.09 s</td>
+<td>22.0 DMG</td>
+<td>Fuego automático continuo ideal para cortar hordas de corredores.</td>
+</tr>
+<tr>
+<td>**Escopeta Táctica**</td>
+<td>*Shotgun_1 FBX*</td>
+<td>0.65 s</td>
+<td>$6 \times 28.0\text{ DMG}$</td>
+<td>Ráfaga de 6 perdigones ($168\text{ DMG}$ total) letal a quemarropa contra gigantes.</td>
+</tr>
+</tbody></table>
+<h3>3.7 Vestimenta y Estética Visual</h3>
+<ul>
+<li>Traje de supervivencia en cuero reforzado y fibra sintética color caqui/gris grafito con cartucheras militares y botas de absorción de impacto cinético.</li>
+</ul>
+<h3>3.8 Objetos Especiales y Habilidades</h3>
+<ul>
+<li><strong>Rocket Jump (Impulso Místico):</strong> Permite propulsarse instantáneamente a gran altura ($+22\text{ m/s}$) para esquivar emboscadas y ganar la ventaja aérea sobre los pilares (enfriamiento de 3.5 segundos).</li>
+<li><strong>Onda de Choque [Q]:</strong> Detonación kinética radial que empuja y aturde a todos los enemigos circundantes en un radio de 12 metros, infligiendo 40 puntos de daño.</li>
+<li><strong>Sistema de Mejoras Roguelite (Cartas de Oleada):</strong></li>
+</ul>
+<p><em> </em>Balas Perforantes:* $+25\%$ de daño con todas las armas.</p>
+<p><em> </em>Botas Cinéticas:* $+20\%$ de velocidad de desplazamiento y carrera.</p>
+<p><em> </em>Infusión Celular:* $+30$ de salud máxima y curación instantánea completa.</p>
+<p><em> </em>Batería de Clonación:* $+1$ vida de reaparición inmediata.</p>
+<p><em> </em>Canalizador Doble:* $+1$ proyectil extra por disparo (multidisparo).</p>
+<p><em> </em>Sobrecarga de Salto:* $-25\%$ de tiempo de enfriamiento en el Rocket Jump.</p>
+<hr/>
+<h2>4. STORYBOARD</h2>
+<p>El storyboard visualiza la progresión dramática del bucle de juego:</p>
+<pre>
+[ Cuadro 1: Despertar ] ----> [ Cuadro 2: Oleada Inicial ] ----> [ Cuadro 3: Rocket Jump ]
+El jugador aparece en el        Aparece el anuncio táctico.      Rodeado por hostiles, usa
+centro de la plataforma.        Los primeros zombies emergen     Rocket Jump para elevarse
+Luz lunar y niebla sombría.     de los 4 bordes del abismo.      y disparar desde el aire.
+
+                                          |
+                                          v
+[ Cuadro 6: Game Over / Triunfo ] <-- [ Cuadro 5: Horda Mixta ] <-- [ Cuadro 4: Menú de Mejoras ]
+Al agotar vidas o resistir        Corredores y Gigantes atacan.   El juego pausa y despliega
+hasta oleadas altas, se muestra   El jugador alterna entre rifle  3 cartas aleatorias con
+puntuación final y reinicio.      y escopeta para sobrevivir.     iconos 3D para elegir perk.
+</pre>
+<hr/>
+<h2>5. GUION DEL VIDEOJUEGO</h2>
+<h3>Escena de Apertura (In-Game Intro)</h3>
+<ul>
+<li><strong>Visual:</strong> Pantalla en negro; fade-in gradual hacia el cielo azabache con la luna fría iluminando los obeliscos de basalto.</li>
+<li><strong>Interfaz:</strong> Texto terminal en pantalla: <code>SISTEMA ACTIVO — SOBREVIVE AL VACÍO</code>.</li>
+<li><strong>Audio:</strong> Zumbido grave de energía cósmica y activación de sistemas del traje de combate.</li>
+</ul>
+<h3>Notificaciones de Combate y Oleadas</h3>
+<ul>
+<li><strong>Inicio de Oleada:</strong> Anuncio central en letras doradas: <code>OLEADA [N] — AMENAZAS EN APROXIMACIÓN</code>.</li>
+<li><strong>Oleada Superada:</strong> Sonido armónico de éxito y anuncio: <code>OLEADA [N] SUPERADA</code>. La acción se congela suavemente y se presenta el panel: <code>SELECCIONA UNA MEJORA DE SUPERVIVENCIA</code>.</li>
+<li><strong>Derrota (Game Over):</strong> Al perder las 3 vidas, el HUD se apaga y emerge el panel central: <code>SEÑAL PERDIDA // PUNTAJE FINAL: [PUNTOS] // [ R ] REINICIAR</code>.</li>
+</ul>
+<hr/>
+<h2>6. PROPUESTA DE PLAN DE TRABAJO</h2>
+<table><thead><tr>
+<th>Fase</th>
+<th>Tarea Principal</th>
+<th>Entregable / Hito</th>
+<th>Duración</th>
+</tr></thead><tbody>
+<tr>
+<td>**Fase 1**</td>
+<td>Configuración de motor, arquitectura y cámara FPS</td>
+<td>Movimiento cinemático y control de ratón</td>
+<td>Día 1</td>
+</tr>
+<tr>
+<td>**Fase 2**</td>
+<td>Creación de arena, plataforma 84x84m y pilares</td>
+<td>Escenario sombrío con iluminación por 4 cuadrantes</td>
+<td>Día 2</td>
+</tr>
+<tr>
+<td>**Fase 3**</td>
+<td>Importación y calibración de armas (Pistola, Rifle, Escopeta)</td>
+<td>Disparos, dispersión, retroceso y daño balanceado</td>
+<td>Día 3</td>
+</tr>
+<tr>
+<td>**Fase 4**</td>
+<td>Integración y animación de zombies (Normal, Runner, Brute)</td>
+<td>IA de persecución, rotación frontal y colisiones</td>
+<td>Día 4</td>
+</tr>
+<tr>
+<td>**Fase 5**</td>
+<td>Interfaz de usuario minimalista y menú modal de mejoras</td>
+<td>HUD esmerilado, selector de perks y menú de pausa</td>
+<td>Día 5</td>
+</tr>
+<tr>
+<td>**Fase 6**</td>
+<td>QA, optimización, estabilización y redacción de evidencias</td>
+<td>Entrega de beta jugable y documentación técnica</td>
+<td>Día 6</td>
+</tr>
+</tbody></table>
+<hr/>
+<h2>7. VIDEOJUEGO EN VERSIÓN BETA: ESPECIFICACIONES DE INTEGRACIÓN</h2>
+<p>1. <strong>Eventos y Señales:</strong> Arquitectura desacoplada en GDScript utilizando señales nativas (<code>health_changed</code>, <code>lives_changed</code>, <code>score_changed</code>, <code>weapon_changed</code>, <code>wave_started</code>, <code>wave_completed</code>).</p>
+<p>2. <strong>Comportamientos (IA Enemiga):</strong> Algoritmo de persecución vectorial en plano XZ con <code>look_at()</code> en tiempo real, detección de distancia para ataque por mordida y aplicación de empuje kinético (<em>knockback</em>) al recibir impactos.</p>
+<p>3. <strong>Transacciones y Modales:</strong> Menú de mejoras de fin de oleada con selección interactiva mediante ratón o teclado (<code>1</code>, <code>2</code>, <code>3</code>) que aplica multiplicadores numéricos a los atributos del jugador.</p>
+<p>4. <strong>Acciones y Movimiento:</strong> Caminar, esprintar, salto básico, Rocket Jump vertical, disparo de proyectiles y detonación de Onda de Choque.</p>
+<p>5. <strong>Colisiones:</strong> Capas físicas separadas para suelo estático, pilares monolíticos, cápsula del jugador y áreas de impacto de proyectiles.</p>
+<p>6. <strong>Puntaje y Vidas:</strong> Registro en tiempo real de puntos acumulados (+100 Normal, +150 Runner, +250 Brute) y sistema de 3 vidas con orbes visuales (<code>● ● ●</code>). Reaparición segura en el centro si el jugador cae al abismo.</p>
+<p>7. <strong>Pausa y Accesibilidad:</strong> Tecla <code>ESC</code> congela la partida, libera el puntero y despliega el menú de pausa con opciones para reanudar, reiniciar o salir.</p>
+<hr/>
+<h2>8. MANUAL DE USUARIO</h2>
+<h3>8.1 Instalación y Ejecución</h3>
+<p>1. Abrir <strong>Godot Engine 4.7</strong>.</p>
+<p>2. Seleccionar <strong>Importar</strong> y elegir la ruta del proyecto <code>/run/media/paulobot/Datos/Projects/VoidSurvivor</code>.</p>
+<p>3. Presionar <strong>Importar y Editar</strong> y oprimir <strong>F5</strong> (o el botón <em>Play</em>) para ejecutar la beta inmediatamente.</p>
+<h3>8.2 Mapeo de Controles</h3>
+<table><thead><tr>
+<th>Acción</th>
+<th>Tecla / Control</th>
+<th>Función en el Juego</th>
+</tr></thead><tbody>
+<tr>
+<td>**Moverse**</td>
+<td>`W`, `A`, `S`, `D`</td>
+<td>Desplazamiento en todas direcciones.</td>
+</tr>
+<tr>
+<td>**Mirar / Apuntar**</td>
+<td>Movimiento del Ratón</td>
+<td>Giro de cámara suave sin cabeceos parásitos.</td>
+</tr>
+<tr>
+<td>**Correr (Sprint)**</td>
+<td>`Shift` izquierdo</td>
+<td>Aumenta la velocidad de desplazamiento a 13.0 m/s.</td>
+</tr>
+<tr>
+<td>**Salto Estándar**</td>
+<td>`Espacio`</td>
+<td>Salto corto para sortear obstáculos.</td>
+</tr>
+<tr>
+<td>**Disparar**</td>
+<td>`Clic Izquierdo` / `J`</td>
+<td>Disparo del arma actualmente seleccionada.</td>
+</tr>
+<tr>
+<td>**Rocket Jump**</td>
+<td>`Clic Derecho` / `E`</td>
+<td>Gran impulso vertical hacia las alturas.</td>
+</tr>
+<tr>
+<td>**Onda de Choque**</td>
+<td>`Q`</td>
+<td>Empuja y aturde a las hordas en un radio de 12 metros.</td>
+</tr>
+<tr>
+<td>**Cambiar Armas**</td>
+<td>`1`, `2`, `3` o `Rueda Ratón`</td>
+<td>Alterna entre Pistola Blaster, Fusil de Asalto y Escopeta.</td>
+</tr>
+<tr>
+<td>**Elegir Mejora**</td>
+<td>Clic o `1`, `2`, `3`</td>
+<td>Elige la carta correspondiente en el menú de mejoras.</td>
+</tr>
+<tr>
+<td>**Pausa / Continuar**</td>
+<td>`Escape`</td>
+<td>Abre o cierra el menú de pausa congelando la acción.</td>
+</tr>
+<tr>
+<td>**Reiniciar Partida**</td>
+<td>`R`</td>
+<td>Reinicia la escena al caer en pantalla de Game Over.</td>
+</tr>
+</tbody></table>
+<hr/>
+<h2>9. REPORTE DE PRUEBAS DE BETA TEST</h2>
+<h3>9.1 Matriz de Casos de Prueba</h3>
+<table><thead><tr>
+<th>ID</th>
+<th>Módulo Probado</th>
+<th>Condición de Prueba</th>
+<th>Resultado Esperado</th>
+<th>Resultado Obtenido</th>
+<th>Estado</th>
+</tr></thead><tbody>
+<tr>
+<td>**CP-01**</td>
+<td>Control FPS y Estabilidad</td>
+<td>Movimiento con WASD y ratón.</td>
+<td>Cámara 100% horizontal sin inclinación en Z ni mareos.</td>
+<td>Cámara estable a 60 FPS fijos.</td>
+<td>**APROBADO**</td>
+</tr>
+<tr>
+<td>**CP-02**</td>
+<td>Selector de Armas</td>
+<td>Teclas 1, 2, 3 y rueda del ratón.</td>
+<td>Cambio instantáneo de modelo 3D y alineación hacia el frente.</td>
+<td>Armas alineadas a -Z con stats correctas.</td>
+<td>**APROBADO**</td>
+</tr>
+<tr>
+<td>**CP-03**</td>
+<td>Inteligencia de Enemigos</td>
+<td>Generación de enemigos en oleadas.</td>
+<td>Zombies persiguen de frente y reproducen animaciones continuas.</td>
+<td>Mallas miran al frente y animan en loop.</td>
+<td>**APROBADO**</td>
+</tr>
+<tr>
+<td>**CP-04**</td>
+<td>Selector Roguelite</td>
+<td>Finalización de cada oleada.</td>
+<td>Pausa inmediata del juego y despliegue de 3 cartas aleatorias.</td>
+<td>Modal interactivo con selección fluida.</td>
+<td>**APROBADO**</td>
+</tr>
+<tr>
+<td>**CP-05**</td>
+<td>Caída al Abismo</td>
+<td>Superviviente salta al vacío ($y < -12\text{ m}$).</td>
+<td>Descuento de 1 vida y reaparición en el centro de la arena.</td>
+<td>Vidas bajan de 3 a 2 y reaparece ileso.</td>
+<td>**APROBADO**</td>
+</tr>
+<tr>
+<td>**CP-06**</td>
+<td>Menú de Pausa</td>
+<td>Presionar tecla `ESC` en combate.</td>
+<td>Congelación de simulación y menú con botones funcionales.</td>
+<td>Pausa perfecta con liberación de cursor.</td>
+<td>**APROBADO**</td>
+</tr>
+</tbody></table>
+<h3>9.2 Métricas de Rendimiento</h3>
+<ul>
+<li><strong>Tasa de Cuadros (Framerate):</strong> 60 FPS estables (limitado por V-Sync) / 144+ FPS sin límite en GPU NVIDIA RTX.</li>
+<li><strong>Consumo de Memoria RAM:</strong> 190 MB promedio en ejecución.</li>
+<li><strong>Tiempo de Carga Inicial:</strong> 0.65 segundos.</li>
+</ul>
+<hr/>
+<h2>10. CONCLUSIONES PERSONALES</h2>
+<p>El desarrollo de <strong>Void Survivor: The Monolith Trials</strong> en Godot Engine 4 permitió aplicar de forma rigurosa los estándares contemporáneos de desarrollo de videojuegos, fusionando el combate ágil en primera persona con la toma de decisiones estratégica propia de los juegos <em>roguelite</em>.</p>
+<p>La implementación del sistema modular de armas y habilidades demostró la eficiencia de diseñar la arquitectura mediante variables escalables (<code>damage_multiplier</code>, <code>cooldown_reduction</code>, <code>extra_projectiles</code>), lo que facilitó integrar un sistema de recompensas dinámico al término de cada oleada sin reescribir la lógica de combate.</p>
+<p>Asimismo, la depuración y calibración del entorno visual —priorizando una atmósfera sombría con iluminación por sectores y una cámara estable sin aberraciones angulares— confirmó que el confort del jugador y la claridad visual son indispensables para una experiencia competitiva satisfactoria. El proyecto finaliza como una versión beta sólida, altamente rejugable y técnicamente fundamentada.</p>
+<hr/>
+<h2>11. REFERENCIAS (FORMATO APA 7.ª EDICIÓN)</h2>
+<p>1. <strong>Godot Engine Documentation.</strong> (2024). <em>3D physics, kinematic bodies, and character movement in Godot 4</em>. Godot Engine Community. https://docs.godotengine.org/en/stable/tutorials/physics/kinematic_character_3d.html</p>
+<p>2. <strong>Rogers, S.</strong> (2014). <em>Level Up! The guide to great video game design</em> (2.ª ed.). John Wiley & Sons.</p>
+<p>3. <strong>Schell, J.</strong> (2019). <em>The Art of Game Design: A book of lenses</em> (3.ª ed.). CRC Press / Taylor & Francis Group.</p>
+</body>
+</html>
